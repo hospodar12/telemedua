@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Ситуаційні задачі — Телепсихіатрія</title>
+
+<style>
+:root {
+    --primary: #154d4b;
+    --accent: #287e71;
+    --background: #f1f5f4;
+    --text: #263238;
+    --border: #d5e2df;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+nav {
+    background: #e1eeea;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+main {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+h2, h3 {
+    color: var(--primary);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #607570;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.progress-container {
+    margin: 25px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    background: #e1e9e7;
+    height: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#progressBar {
+    background: var(--accent);
+    height: 100%;
+    width: 0;
+    transition: width 0.3s;
+}
+
+.task-navigation {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.task-number {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+.task-number.active {
+    background: var(--primary);
+    color: white;
+}
+
+.task-number.completed {
+    border-color: var(--accent);
+    font-weight: bold;
+}
+
+.case-description {
+    background: #f3f7f6;
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    margin-bottom: 22px;
+    border-radius: 0 8px 8px 0;
+}
+
+.case-description p {
+    margin: 0;
+}
+
+.question {
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.option:hover {
+    background: #edf5f2;
+}
+
+.option input {
+    margin-top: 7px;
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.option.selected {
+    border-color: var(--accent);
+    background: #edf5f2;
+}
+
+.option.correct {
+    background: #e8f5e9;
+    border-color: #388e3c;
+}
+
+.option.incorrect {
+    background: #ffebee;
+    border-color: #c62828;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    border-radius: 7px;
+    transition: background 0.2s;
+}
+
+.action-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.action-button:hover {
+    background: var(--accent);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.feedback {
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    background: #f0f5f3;
+}
+
+.feedback.success {
+    border-color: #388e3c;
+    background: #e8f5e9;
+}
+
+.feedback.error {
+    border-color: #c62828;
+    background: #fff3f3;
+}
+
+.feedback h3 {
+    margin-top: 0;
+}
+
+.result {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.score-circle {
+    width: 155px;
+    height: 155px;
+    margin: 25px auto;
+    border: 9px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-circle strong {
+    font-family: Arial, sans-serif;
+    font-size: 38px;
+    color: var(--primary);
+}
+
+.score-circle span {
+    font-size: 15px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    font-size: 16px;
+    text-align: left;
+}
+
+.right {
+    color: #287b35;
+}
+
+.wrong {
+    color: #b32626;
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 17px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        margin: 12px;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .option {
+        padding: 12px;
+    }
+
+    .case-description {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Клінічна телемедицина</h1>
+    <p>Електронний супровід підручника</p>
+</header>
+
+<nav>
+    <a href="../index.html">
+        ← Головна сторінка підручника
+    </a>
+</nav>
+
+<main>
+
+<section id="quiz">
+
+    <div class="subtitle">
+        ТЕЛЕПСИХІАТРІЯ ТА ДИСТАНЦІЙНА ПСИХОТЕРАПІЯ
+    </div>
+
+    <h2>Ситуаційні задачі</h2>
+
+    <p>
+        Проаналізуйте клінічну ситуацію та оберіть
+        одну найбільш правильну відповідь.
+    </p>
+
+    <div class="progress-container">
+        <div class="progress-info">
+            <span id="taskCounter"></span>
+            <span id="progressText"></span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="taskNavigation"
+         class="task-navigation"></div>
+
+    <h3 id="taskTitle"></h3>
+
+    <div class="case-description">
+        <p id="caseText"></p>
+    </div>
+
+    <p id="questionText" class="question"></p>
+
+    <div id="options"></div>
+
+    <button id="checkButton"
+            class="action-button"
+            onclick="checkAnswer()"
+            disabled>
+        Перевірити відповідь
+    </button>
+
+    <div id="feedback"
+         class="feedback"
+         aria-live="polite"
+         hidden></div>
+
+    <button id="nextButton"
+            class="action-button"
+            onclick="nextTask()"
+            hidden>
+        Наступна задача →
+    </button>
+
+</section>
+
+<section id="result" class="result" hidden>
+
+    <h2>Тестування завершено</h2>
+
+    <div class="score-circle">
+        <strong id="scorePercent"></strong>
+        <span id="scoreFraction"></span>
+    </div>
+
+    <h3 id="resultMessage"></h3>
+
+    <div id="resultDetails"></div>
+
+    <button class="action-button"
+            onclick="restartQuiz()">
+        Пройти тест повторно
+    </button>
+
+    <p>
+        <a href="../index.html">
+            Повернутися до підручника
+        </a>
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    Клінічна телемедицина |
+    Електронні навчальні матеріали
+</footer>
+
+<script>
+
+const tasks = [
+
+    // ЗАДАЧА 1
+
+    {
+        situation: `Пацієнт звертається на першу
+        дистанційну психіатричну консультацію через
+        відеозв’язок. Він перебуває в іншому місті,
+        скаржиться на тривогу, безсоння, періодичні
+        панічні атаки. На початку консультації лікар
+        бачить пацієнта на екрані, але не уточнює
+        його точне місцезнаходження, контакт для
+        екстреного зв’язку та не обговорює дії у
+        разі раптового обриву зв’язку.`,
+
+        question: `Яка помилка є найбільш суттєвою
+        з позиції безпеки телепсихіатричної
+        консультації?`,
+
+        options: [
+            "Лікар не почав консультацію з психоосвіти.",
+            "Лікар не уточнив технічні характеристики платформи відеозв’язку.",
+            "Лікар не визначив місцезнаходження пацієнта та план дій у разі кризової ситуації.",
+            "Лікар не запропонував пацієнту вести щоденник тривоги.",
+            "Лікар не провів одразу психометричне тестування."
+        ],
+
+        correct: 2,
+
+        explanation: `Встановлення точного
+        місцезнаходження пацієнта, екстрених
+        контактів та алгоритму дій у разі втрати
+        зв’язку є важливими компонентами безпеки
+        телепсихіатричної консультації. Ця
+        інформація необхідна для організації
+        допомоги у разі виникнення кризової
+        ситуації.`
+    },
+
+    // ЗАДАЧА 2
+
+    {
+        situation: `Пацієнт із рекурентним
+        депресивним розладом перебуває на
+        підтримувальному лікуванні. Стан
+        стабільний, суїцидальних думок немає,
+        прихильність до терапії добра. Він
+        просить проводити частину контрольних
+        консультацій дистанційно, оскільки
+        проживає далеко від клініки.`,
+
+        question: `Яке рішення є найбільш
+        обґрунтованим?`,
+
+        options: [
+            "Відмовити, оскільки психіатрична допомога не може надаватися дистанційно.",
+            "Погодитися на дистанційний супровід за умови збереження клінічної оцінки, документації, плану безпеки та можливості очного огляду за потреби.",
+            "Повністю перевести пацієнта на самостійний прийом препаратів без регулярних консультацій.",
+            "Замінити лікарські консультації мобільним застосунком для моніторингу настрою.",
+            "Проводити консультації лише в текстовому месенджері без відеозв’язку."
+        ],
+
+        correct: 1,
+
+        explanation: `Стабільний клінічний стан
+        пацієнта дозволяє розглядати гібридну
+        модель психіатричної допомоги. Дистанційні
+        консультації можуть забезпечувати
+        безперервність лікування за умови
+        належної клінічної оцінки, документації,
+        моніторингу ризиків та доступності
+        очного огляду.`
+    },
+
+    // ЗАДАЧА 3
+
+    {
+        situation: `Під час онлайн-консультації
+        пацієнт повідомляє, що протягом останніх
+        днів майже не спить, чує голоси,
+        переконаний, що за ним стежать,
+        поводиться збуджено, кілька разів
+        виходить із кадру. На запитання
+        відповідає уривчасто. Родичів поруч
+        немає. Точне місцезнаходження пацієнта
+        встановити складно.`,
+
+        question: `Яка тактика є найбільш
+        правильною?`,
+
+        options: [
+            "Продовжити звичайну онлайн-консультацію та призначити наступну зустріч через два тижні.",
+            "Надіслати пацієнту психоосвітні матеріали про тривогу.",
+            "Рекомендувати пацієнту медитацію та нормалізацію режиму сну.",
+            "Розцінити ситуацію як потенційно невідкладну, спробувати встановити місцезнаходження, залучити екстрені контакти або невідкладну очну допомогу.",
+            "Завершити консультацію, оскільки пацієнт погано співпрацює."
+        ],
+
+        correct: 3,
+
+        explanation: `Психотичні симптоми,
+        виражене збудження та обмежена
+        можливість дистанційної клінічної
+        оцінки свідчать про потенційно
+        невідкладний стан. Пріоритетом є
+        встановлення місцезнаходження
+        пацієнта, оцінка безпеки та організація
+        невідкладної очної допомоги.`
+    },
+
+    // ЗАДАЧА 4
+
+    {
+        situation: `Пацієнт із легким тривожним
+        розладом проходить дистанційну
+        короткофокусну психотерапію. Він
+        мотивований, має збережену критику,
+        регулярно виконує домашні завдання.
+        Терапевт використовує психоосвіту,
+        самоспостереження, поведінкові
+        експерименти, дихальні вправи та
+        структуровані завдання між сесіями.`,
+
+        question: `До якої моделі найближче
+        належить такий формат допомоги?`,
+
+        options: [
+            "Інтенсивна стаціонарна психотерапія.",
+            "Психотерапія низької інтенсивності з елементами керованої самодопомоги.",
+            "Невідкладна кризова психіатрична допомога.",
+            "Примусове лікування психічного розладу.",
+            "Психоаналіз високої частоти."
+        ],
+
+        correct: 1,
+
+        explanation: `Психоосвіта,
+        структуровані вправи, самоспостереження
+        та виконання домашніх завдань під
+        супроводом терапевта відповідають
+        моделі психологічної допомоги низької
+        інтенсивності з елементами керованої
+        самодопомоги.`
+    },
+
+    // ЗАДАЧА 5
+
+    {
+        situation: `Лікар планує використати
+        чат-бот на основі штучного інтелекту
+        для підтримки пацієнтів між
+        консультаціями. Передбачається, що
+        бот нагадуватиме про вправи,
+        допомагатиме вести щоденник настрою
+        та надаватиме психоосвітню інформацію.
+        Один із колег пропонує дозволити
+        боту самостійно оцінювати суїцидальний
+        ризик і змінювати медикаментозне
+        лікування без участі лікаря.`,
+
+        question: `Який підхід є найбільш
+        коректним?`,
+
+        options: [
+            "Дозволити ШІ самостійно змінювати лікування, якщо пацієнт заповнює анкети.",
+            "Використовувати ШІ як допоміжний інструмент, але клінічні рішення, оцінка ризику та зміна лікування мають залишатися відповідальністю лікаря.",
+            "Повністю заборонити будь-які цифрові інструменти у психіатрії.",
+            "Дозволити ШІ проводити психотерапію без інформованої згоди пацієнта.",
+            "Використовувати ШІ лише для розваги пацієнтів, але не для психоосвіти."
+        ],
+
+        correct: 1,
+
+        explanation: `Штучний інтелект може
+        використовуватися для психоосвіти,
+        нагадувань, структурованого
+        самоспостереження та підтримки
+        прихильності до лікування. Однак
+        оцінка суїцидального ризику, прийняття
+        клінічних рішень та корекція
+        медикаментозної терапії повинні
+        залишатися під відповідальністю
+        медичного фахівця.`
+    }
+];
+
+const letters = ["A", "B", "C", "D", "E"];
+
+let currentTask = 0;
+let selectedAnswer = null;
+let answers = new Array(tasks.length).fill(null);
+
+
+// ОНОВЛЕННЯ ІНДИКАТОРА ПРОГРЕСУ
+
+function updateProgress() {
+
+    const completed = answers.filter(
+        answer => answer !== null
+    ).length;
+
+    const percent = Math.round(
+        completed / tasks.length * 100
+    );
+
+    document.getElementById("taskCounter").textContent =
+        `Задача ${currentTask + 1} із ${tasks.length}`;
+
+    document.getElementById("progressText").textContent =
+        `${percent}% завершено`;
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+}
+
+
+// НАВІГАЦІЯ МІЖ ЗАДАЧАМИ
+
+function renderNavigation() {
+
+    const navigation =
+        document.getElementById("taskNavigation");
+
+    navigation.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "task-number";
+        button.textContent = index + 1;
+
+        if (index === currentTask) {
+            button.classList.add("active");
+            button.setAttribute("aria-current", "step");
+        }
+
+        if (answers[index] !== null) {
+            button.classList.add("completed");
+
+            button.textContent +=
+                answers[index] === task.correct
+                ? " ✓" : " ✕";
+        }
+
+        button.onclick = () => {
+            currentTask = index;
+            renderTask();
+        };
+
+        navigation.appendChild(button);
+    });
+}
+
+
+// ВІДОБРАЖЕННЯ ЗАДАЧІ
+
+function renderTask() {
+
+    const task = tasks[currentTask];
+
+    selectedAnswer = answers[currentTask];
+
+    document.getElementById("taskTitle").textContent =
+        `Задача ${currentTask + 1}`;
+
+    document.getElementById("caseText").textContent =
+        task.situation;
+
+    document.getElementById("questionText").textContent =
+        task.question;
+
+    const optionsContainer =
+        document.getElementById("options");
+
+    optionsContainer.innerHTML = "";
+
+    task.options.forEach((option, index) => {
+
+        const label = document.createElement("label");
+
+        label.className = "option";
+
+        const radio = document.createElement("input");
+
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+        radio.checked = selectedAnswer === index;
+
+        const text = document.createElement("span");
+
+        text.textContent =
+            letters[index] + ". " + option;
+
+        radio.addEventListener("change", () => {
+
+            selectedAnswer = index;
+
+            document.querySelectorAll(".option")
+                .forEach(element => {
+                    element.classList.remove("selected");
+                });
+
+            label.classList.add("selected");
+
+            document.getElementById(
+                "checkButton"
+            ).disabled = false;
+        });
+
+        label.appendChild(radio);
+        label.appendChild(text);
+        optionsContainer.appendChild(label);
+    });
+
+    document.getElementById("feedback").hidden = true;
+    document.getElementById("nextButton").hidden = true;
+    document.getElementById("checkButton").hidden = false;
+    document.getElementById("checkButton").disabled =
+        selectedAnswer === null;
+
+    updateProgress();
+    renderNavigation();
+
+    if (answers[currentTask] !== null) {
+        showFeedback();
+    }
+}
+
+
+// ПЕРЕВІРКА ВІДПОВІДІ
+
+function checkAnswer() {
+
+    if (selectedAnswer === null ||
+        answers[currentTask] !== null) {
+        return;
+    }
+
+    answers[currentTask] = selectedAnswer;
+
+    showFeedback();
+    updateProgress();
+    renderNavigation();
+}
+
+
+// КЛІНІЧНЕ ОБҐРУНТУВАННЯ
+
+function showFeedback() {
+
+    const task = tasks[currentTask];
+
+    const isCorrect =
+        answers[currentTask] === task.correct;
+
+    const options =
+        document.querySelectorAll(".option");
+
+    options.forEach((option, index) => {
+
+        option.querySelector("input").disabled = true;
+
+        option.classList.remove("selected");
+
+        if (index === task.correct) {
+            option.classList.add("correct");
+        }
+
+        if (index === answers[currentTask] &&
+            !isCorrect) {
+            option.classList.add("incorrect");
+        }
+    });
+
+    const feedback =
+        document.getElementById("feedback");
+
+    feedback.className = isCorrect
+        ? "feedback success"
+        : "feedback error";
+
+    feedback.innerHTML = "";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = isCorrect
+        ? "✓ Правильна відповідь!"
+        : "✕ Неправильна відповідь";
+
+    const correctText = document.createElement("p");
+
+    const bold = document.createElement("strong");
+
+    bold.textContent = "Правильна відповідь: "
+        + letters[task.correct] + ". ";
+
+    correctText.appendChild(bold);
+
+    correctText.appendChild(
+        document.createTextNode(
+            task.options[task.correct]
+        )
+    );
+
+    const explanationTitle =
+        document.createElement("strong");
+
+    explanationTitle.textContent =
+        "Клінічне обґрунтування";
+
+    const explanation = document.createElement("p");
+
+    explanation.textContent = task.explanation;
+
+    feedback.append(
+        heading,
+        correctText,
+        explanationTitle,
+        explanation
+    );
+
+    feedback.hidden = false;
+
+    document.getElementById("checkButton").hidden = true;
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    nextButton.hidden = false;
+
+    nextButton.textContent =
+        answers.every(answer => answer !== null)
+        ? "Переглянути результат"
+        : "Наступна задача →";
+}
+
+
+// ПЕРЕХІД ДО НАСТУПНОЇ ЗАДАЧІ
+
+function nextTask() {
+
+    if (answers.every(answer => answer !== null)) {
+        showResult();
+        return;
+    }
+
+    let nextIndex = answers.findIndex(
+        (answer, index) =>
+            index > currentTask && answer === null
+    );
+
+    if (nextIndex === -1) {
+        nextIndex = answers.findIndex(
+            answer => answer === null
+        );
+    }
+
+    currentTask = nextIndex;
+
+    renderTask();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// ПІДСУМКОВИЙ РЕЗУЛЬТАТ
+
+function showResult() {
+
+    let score = 0;
+
+    tasks.forEach((task, index) => {
+
+        if (answers[index] === task.correct) {
+            score++;
+        }
+    });
+
+    const percent = Math.round(
+        score / tasks.length * 100
+    );
+
+    document.getElementById("quiz").hidden = true;
+    document.getElementById("result").hidden = false;
+
+    document.getElementById("scorePercent").textContent =
+        percent + "%";
+
+    document.getElementById("scoreFraction").textContent =
+        `${score} із ${tasks.length}`;
+
+    let message;
+
+    if (percent === 100) {
+        message = "Відмінний результат!";
+    } else if (percent >= 80) {
+        message = "Дуже добрий результат";
+    } else if (percent >= 60) {
+        message = "Задовільний результат";
+    } else {
+        message = "Рекомендовано повторити матеріал розділу";
+    }
+
+    document.getElementById("resultMessage").textContent =
+        message;
+
+    const details =
+        document.getElementById("resultDetails");
+
+    details.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+
+        const row = document.createElement("div");
+
+        row.className = "result-row";
+
+        const title = document.createElement("span");
+
+        title.textContent = `Задача ${index + 1}`;
+
+        const answer = document.createElement("span");
+
+        const correct = answers[index] === task.correct;
+
+        answer.className = correct ? "right" : "wrong";
+
+        answer.textContent =
+            `Ваша: ${letters[answers[index]]} | ` +
+            `Правильна: ${letters[task.correct]} ` +
+            (correct ? "✓" : "✕");
+
+        row.append(title, answer);
+        details.appendChild(row);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// ПОВТОРНЕ ПРОХОДЖЕННЯ ТЕСТУ
+
+function restartQuiz() {
+
+    currentTask = 0;
+    selectedAnswer = null;
+    answers = new Array(tasks.length).fill(null);
+
+    document.getElementById("result").hidden = true;
+    document.getElementById("quiz").hidden = false;
+
+    renderTask();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// ЗАПУСК ПРОГРАМИ
+
+renderTask();
+
+</script>
+
+</body>
+</html>
