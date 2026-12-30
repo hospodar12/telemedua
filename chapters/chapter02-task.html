@@ -1,0 +1,2102 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+      content="Інтерактивні ситуаційні задачі до розділу
+      Дотелемедичний період підручника
+      Клінічна телемедицина.">
+
+<title>Ситуаційні задачі — Дотелемедичний період</title>
+
+<style>
+
+:root {
+    --primary: #154d4b;
+    --accent: #39877a;
+    --background: #f4f6f5;
+    --text: #263238;
+    --border: #d5e2df;
+    --light-green: #e2efeb;
+    --success: #287b35;
+    --danger: #b32626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* ШАПКА САЙТУ */
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #dcece6;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+/* НАВІГАЦІЯ */
+
+nav {
+    background: var(--light-green);
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--primary);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    margin: 5px 12px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ОСНОВНИЙ БЛОК */
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+h2, h3, h4 {
+    color: var(--primary);
+    line-height: 1.4;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+.chapter-number {
+    color: var(--accent);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #607570;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+/* ІНДИКАТОР ПРОГРЕСУ */
+
+.progress-container {
+    margin: 25px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    background: #e1e9e7;
+    height: 9px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+/* НАВІГАЦІЯ МІЖ ЗАДАЧАМИ */
+
+.task-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.task-number {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    padding: 11px 16px;
+    min-width: 45px;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.task-number.active {
+    background: var(--primary);
+    color: white;
+}
+
+.task-number.completed {
+    border-color: var(--accent);
+    font-weight: bold;
+}
+
+/* КЛІНІЧНА СИТУАЦІЯ */
+
+.case-description {
+    background: #f1f6f4;
+    border-left: 5px solid var(--accent);
+    padding: 22px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+}
+
+.case-description p {
+    margin: 0;
+    text-align: justify;
+}
+
+.question {
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+/* ВАРІАНТИ ВІДПОВІДЕЙ */
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.option:hover {
+    background: #f0f6f3;
+}
+
+.option input {
+    width: 19px;
+    height: 19px;
+    margin-top: 6px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+
+.option.selected {
+    background: #eaf4f0;
+    border-color: var(--accent);
+}
+
+.option.correct {
+    background: #e8f5e9;
+    border-color: #388e3c;
+}
+
+.option.incorrect {
+    background: #ffebee;
+    border-color: #c62828;
+}
+
+/* ТАБЛИЦІ */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: #f4f8f6;
+}
+
+.comparison-table {
+    min-width: 550px;
+}
+
+.answer-table {
+    min-width: 480px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.answer-table th,
+.answer-table td {
+    text-align: center;
+    padding: 12px 6px;
+}
+
+.answer-table td {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.right {
+    color: var(--success);
+}
+
+.wrong {
+    color: var(--danger);
+}
+
+/* ПИСЬМОВЕ ОБҐРУНТУВАННЯ */
+
+.written-section {
+    background: #f1f6f4;
+    padding: 22px;
+    margin: 25px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.written-section h4 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    background: white;
+    border: 1px solid #aabfba;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.small-note {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #607570;
+}
+
+/* КНОПКИ */
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.action-button {
+    display: block;
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-top: 20px;
+    transition: background 0.2s;
+}
+
+.action-button:hover {
+    background: var(--accent);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.secondary-button {
+    display: block;
+    width: 100%;
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+    text-align: center;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.secondary-button:hover {
+    background: var(--light-green);
+}
+
+/* КЛІНІЧНЕ ОБҐРУНТУВАННЯ */
+
+.feedback {
+    padding: 22px;
+    margin-top: 25px;
+    border-left: 5px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: #f1f6f4;
+}
+
+.feedback.success {
+    background: #e8f5e9;
+    border-color: #388e3c;
+}
+
+.feedback.error {
+    background: #fff3f3;
+    border-color: #c62828;
+}
+
+.feedback h3 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.feedback p:last-child {
+    margin-bottom: 0;
+}
+
+/* ПІДСУМКОВИЙ РЕЗУЛЬТАТ */
+
+.result {
+    text-align: center;
+}
+
+.score-circle {
+    width: 165px;
+    height: 165px;
+    margin: 25px auto;
+    border: 9px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-circle strong {
+    font-family: Arial, sans-serif;
+    font-size: 40px;
+    color: var(--primary);
+}
+
+.score-circle span {
+    font-size: 16px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    text-align: left;
+}
+
+.result-answer {
+    flex-shrink: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.written-result {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+    background: #f1f6f4;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.model-answer {
+    text-align: left;
+    padding: 20px;
+    border-left: 4px solid var(--accent);
+    background: #f1f6f4;
+    margin: 25px 0;
+}
+
+/* НИЖНЯ ЧАСТИНА САЙТУ */
+
+footer {
+    background: var(--primary);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* АДАПТАЦІЯ ДО IPAD ТА СМАРТФОНІВ */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 17px;
+    }
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        margin: 12px;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    h3 {
+        font-size: 21px;
+    }
+
+    .case-description,
+    .written-section,
+    .feedback {
+        padding: 15px;
+    }
+
+    .option {
+        padding: 12px;
+    }
+
+    .result-row {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .case-description p {
+        text-align: left;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .task-number {
+        min-width: 35px;
+        padding: 9px;
+    }
+
+    .task-navigation {
+        gap: 5px;
+    }
+}
+
+/* ВЕРСІЯ ДЛЯ ДРУКУ */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    header, nav, footer,
+    button, .secondary-button,
+    .task-navigation,
+    .progress-container {
+        display: none !important;
+    }
+
+    main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .result-row,
+    .feedback,
+    .model-answer {
+        break-inside: avoid;
+    }
+
+    th {
+        background: white;
+        color: black;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ШАПКА САЙТУ -->
+
+<header>
+
+    <h1>Клінічна телемедицина</h1>
+
+    <p>Електронний супровід підручника</p>
+
+</header>
+
+
+<!-- НАВІГАЦІЯ -->
+
+<nav>
+
+    <a href="../index.html">
+        ← Головна сторінка підручника
+    </a>
+
+    <a href="chapter02-mat.html">
+        Стислий виклад розділу
+    </a>
+
+</nav>
+
+
+<!-- ОСНОВНИЙ ЗМІСТ -->
+
+<main>
+
+<section id="quiz">
+
+    <div class="chapter-number">
+        РОЗДІЛ 02
+    </div>
+
+    <h2>Ситуаційні задачі</h2>
+
+    <div class="subtitle">
+        Дотелемедичний період
+    </div>
+
+    <p>
+        Проаналізуйте кожну клінічну ситуацію
+        та оберіть одну найбільш правильну відповідь.
+        Після перевірки відповіді ознайомтеся
+        з її клінічним обґрунтуванням.
+    </p>
+
+
+    <!-- ІНДИКАТОР ПРОГРЕСУ -->
+
+    <div class="progress-container">
+
+        <div class="progress-info">
+            <span id="taskCounter"></span>
+            <span id="progressText"></span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+    </div>
+
+
+    <!-- НАВІГАЦІЯ МІЖ ЗАДАЧАМИ -->
+
+    <div id="taskNavigation"
+         class="task-navigation"></div>
+
+
+    <!-- КЛІНІЧНА СИТУАЦІЯ -->
+
+    <h3 id="taskTitle"></h3>
+
+    <div class="case-description">
+        <p id="caseText"></p>
+    </div>
+
+
+    <!-- ПОРІВНЯЛЬНА ТАБЛИЦЯ ДО ЗАДАЧІ 7 -->
+
+    <div id="comparisonBlock" hidden>
+
+        <h4>Порівняння операційних знахідок</h4>
+
+        <div class="table-wrapper">
+
+            <table class="comparison-table">
+
+                <thead>
+                    <tr>
+                        <th>Ознака</th>
+                        <th>Навчальний приклад</th>
+                        <th>Операція у пацієнтки</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            Печінково-міхуровий трикутник
+                        </td>
+                        <td>
+                            Очищений від жиру й
+                            фіброзної тканини
+                        </td>
+                        <td>
+                            Прикритий інфільтратом
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Нижня третина жовчного міхура
+                        </td>
+                        <td>
+                            Відділена від ложа печінки
+                        </td>
+                        <td>
+                            Залишається в ложі
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Структури біля шийки міхура
+                        </td>
+                        <td>
+                            Видно, що в міхур входять
+                            лише дві
+                        </td>
+                        <td>
+                            Видно дві, місце входження
+                            неясне
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ЗАПИТАННЯ І ВАРІАНТИ ВІДПОВІДЕЙ -->
+
+    <p id="questionText" class="question"></p>
+
+    <div id="options"
+         role="group"
+         aria-labelledby="questionText"></div>
+
+
+    <!-- ПИСЬМОВЕ ОБҐРУНТУВАННЯ ДО ЗАДАЧІ 7 -->
+
+    <div id="writtenBlock"
+         class="written-section"
+         hidden>
+
+        <h4>Обґрунтування до задачі 7</h4>
+
+        <p id="writtenPrompt">
+            Поясніть, які ознаки ви порівняли
+            на двох записах. Чого бракує,
+            щоб назвати перегляд навчального
+            відео телеконсультацією щодо
+            цієї пацієнтки?
+        </p>
+
+        <textarea
+            id="writtenAnswer"
+            aria-labelledby="writtenPrompt"
+            placeholder="Напишіть власне клінічне обґрунтування..."
+            oninput="saveWrittenAnswer()"></textarea>
+
+        <p class="small-note">
+            Письмове обґрунтування не оцінюється
+            автоматично та призначене для
+            самоконтролю або обговорення
+            з викладачем.
+        </p>
+
+    </div>
+
+
+    <!-- ПЕРЕВІРКА ВІДПОВІДІ -->
+
+    <button id="checkButton"
+            class="action-button"
+            onclick="checkAnswer()"
+            disabled>
+
+        Перевірити відповідь
+
+    </button>
+
+
+    <!-- КЛІНІЧНЕ ОБҐРУНТУВАННЯ -->
+
+    <div id="feedback"
+         class="feedback"
+         aria-live="polite"
+         hidden></div>
+
+
+    <!-- НАСТУПНА ЗАДАЧА -->
+
+    <button id="nextButton"
+            class="action-button"
+            onclick="nextTask()"
+            hidden>
+
+        Наступна задача →
+
+    </button>
+
+
+    <!-- ТАБЛИЦЯ ВІДПОВІДЕЙ -->
+
+    <h3>Ваші відповіді</h3>
+
+    <div class="table-wrapper">
+
+        <table class="answer-table">
+
+            <thead id="answerTableHead"></thead>
+
+            <tbody id="answerTableBody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ПІДСУМКОВИЙ РЕЗУЛЬТАТ -->
+
+<section id="result"
+         class="result"
+         hidden>
+
+    <div class="chapter-number">
+        РОЗДІЛ 02
+    </div>
+
+    <h2>Тестування завершено</h2>
+
+    <div class="score-circle">
+
+        <strong id="scorePercent"></strong>
+
+        <span id="scoreFraction"></span>
+
+    </div>
+
+    <h3 id="resultMessage"></h3>
+
+    <div id="resultDetails"></div>
+
+
+    <!-- ПІДСУМОК ПИСЬМОВОГО ОБҐРУНТУВАННЯ -->
+
+    <h3>Ваше обґрунтування до задачі 7</h3>
+
+    <div id="writtenResult"
+         class="written-result"></div>
+
+
+    <!-- ЕТАЛОННЕ ОБҐРУНТУВАННЯ -->
+
+    <div class="model-answer">
+
+        <h3>Орієнтовне обґрунтування до задачі 7</h3>
+
+        <p>
+            У навчальному прикладі виконано три
+            критерії Critical View of Safety (CVS):
+            печінково-міхуровий трикутник очищено
+            від жирової та фіброзної тканини;
+            нижню третину жовчного міхура відділено
+            від ложа печінки; достовірно встановлено,
+            що в жовчний міхур входять лише дві
+            трубчасті структури.
+        </p>
+
+        <p>
+            У пацієнтки з гострим холециститом
+            ці критерії не виконано. Наявність
+            двох видимих трубчастих структур
+            не є достатньою підставою для
+            їх ідентифікації та кліпування.
+            Необхідно відкласти кліпування,
+            уточнити анатомію та за потреби
+            залучити досвідченого колегу.
+            Якщо безпечна ідентифікація неможлива,
+            слід розглянути альтернативну
+            безпечну хірургічну тактику.
+        </p>
+
+        <p>
+            Перегляд навчального відеозапису
+            є формою дистанційного навчання,
+            а не телеконсультацією щодо
+            конкретної пацієнтки.
+        </p>
+
+        <p>
+            Для телеконсультації необхідні
+            клінічні дані конкретної пацієнтки,
+            сформульований консультативний запит,
+            участь відповідного медичного фахівця,
+            індивідуальна оцінка операційної
+            ситуації, рекомендації та належне
+            документування консультації.
+        </p>
+
+    </div>
+
+    <p class="small-note">
+        Підсумковий бал відображає лише результат
+        семи тестових задач. Письмове обґрунтування
+        потребує окремої оцінки.
+    </p>
+
+    <button class="action-button"
+            onclick="restartQuiz()">
+
+        Пройти тест повторно
+
+    </button>
+
+    <button class="secondary-button"
+            onclick="window.print()">
+
+        Друкувати / Зберегти результат як PDF
+
+    </button>
+
+    <a class="secondary-button"
+       href="chapter02-mat.html">
+
+        ← Повернутися до матеріалів розділу
+
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- НИЖНЯ ЧАСТИНА САЙТУ -->
+
+<footer>
+
+    Клінічна телемедицина |
+    Електронні навчальні матеріали
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const tasks = [
+
+    // =====================================
+    // ЗАДАЧА 1
+    // =====================================
+
+    {
+        title: "Сигнал від водяного млина",
+
+        situation: `Біля млина чоловік глибоко
+        поранив передпліччя. Кров швидко просочує
+        тканину. Один із двох помічників сильно
+        притискає рану, і кровотеча зменшується.
+        Через гуркіт води в селі не чути рогу.
+        З млина видно сторожову вежу, а з вежі —
+        село. За місцевою домовленістю підняте
+        полотнище означає «до млина негайно
+        потрібна допомога». Вартовий має
+        підтвердити прийом і повторити сигнал
+        для села.`,
+
+        question: `Як другому помічникові
+        найшвидше забезпечити виклик допомоги,
+        не перериваючи зупинки кровотечі?`,
+
+        options: [
+            "Продовжувати сурмити короткими серіями, доки із села не подадуть відповідь.",
+
+            "Подати знак полотнищем і, якщо вежа не відповість, самому вирушити до села.",
+
+            "Підняти два полотнища, щоб медик у селі зрозумів, що йдеться про кровотечу.",
+
+            "Відразу піти до села з описом травми, оскільки вежа не може передати діагноз.",
+
+            "Підняти полотнище й вважати, що з моменту його появи медик уже в дорозі."
+        ],
+
+        correct: 1,
+
+        explanation: `Найбільш доцільним є
+        використання узгодженого візуального
+        сигналу з підтвердженням його прийому
+        та ретрансляцією через сторожову вежу.
+
+        Якщо підтвердження не отримано,
+        необхідно використати резервний канал
+        зв’язку — особисто вирушити до села.
+
+        При цьому перший помічник продовжує
+        притискати рану.
+
+        Ситуація демонструє принципи кодування,
+        ретрансляції, підтвердження отримання
+        повідомлення та резервування каналу
+        комунікації.`
+    },
+
+
+    // =====================================
+    // ЗАДАЧА 2
+    // =====================================
+
+    {
+        title: "Запит із польового шпиталю",
+
+        situation: `У польовому шпиталі
+        1860-х років у кількох поранених
+        почали кровоточити ясна, а навколо
+        волосяних фолікулів на гомілках
+        з’явилися дрібні крововиливи.
+        Краї ран, що вже зросталися,
+        почали розходитися. Подібні зміни
+        ясен є і в санітара без поранень.
+        Понад два місяці всі вони харчуються
+        переважно сухарями та солониною.
+        Сьогодні можна телеграфом замовити
+        додаткові припаси.`,
+
+        question: `Який запит найкраще
+        відповідає ймовірній спільній
+        причині цих змін?`,
+
+        options: [
+            "Надіслати залізовмісні засоби, щоб відновити утворення гемоглобіну.",
+
+            "Збільшити постачання перев’язувальних матеріалів для частішої зміни пов’язок.",
+
+            "Надіслати додаткове сушене м’ясо, щоб збільшити надходження білка.",
+
+            "Організувати постачання свіжої капусти й цитрусових для всього підрозділу.",
+
+            "Збільшити запаси борошна та жирів, щоб підвищити калорійність раціону."
+        ],
+
+        correct: 3,
+
+        explanation: `Кровоточивість ясен,
+        перифолікулярні крововиливи та порушення
+        загоєння ран на тлі тривалого
+        одноманітного харчування характерні
+        для цинги — дефіциту вітаміну C.
+
+        Аскорбінова кислота необхідна для
+        гідроксилювання проліну та лізину
+        під час синтезу колагену. Її дефіцит
+        призводить до порушення міцності
+        сполучної тканини та судинної стінки.
+
+        Телеграфний зв’язок у цій ситуації
+        дозволяє організувати постачання
+        продуктів, необхідних для усунення
+        спільної причини захворювання.`
+    },
+
+
+    // =====================================
+    // ЗАДАЧА 3
+    // =====================================
+
+    {
+        title: "Виїзд кінної карети швидкої допомоги",
+
+        situation: `Нью-Йорк, кінець XIX століття.
+        Робітник упав із риштування. Він блідий,
+        скаржиться на біль у животі, пульс
+        частий і слабкий. О 10:00 поліцейська
+        дільниця отримала виклик. Телеграма
+        дійшла до лікарні о 10:04, а посильний
+        міг би прибути до лікарні о 10:22.
+        Карета з медиком звільняється о 10:12
+        і за наявності виклику негайно вирушає.
+        Дорога займає 9 хвилин.`,
+
+        question: `Коли медик дістанеться до
+        потерпілого за телеграфного виклику
+        й на скільки раніше, ніж за виклику
+        через посильного?`,
+
+        options: [
+            "О 10:13, на 18 хвилин раніше.",
+
+            "О 10:21, на 18 хвилин раніше.",
+
+            "О 10:13, на 10 хвилин раніше.",
+
+            "О 10:21, на 8 хвилин раніше.",
+
+            "О 10:21, на 10 хвилин раніше."
+        ],
+
+        correct: 4,
+
+        explanation: `За телеграфного виклику
+        лікарня отримує повідомлення о 10:04,
+        але карета звільняється лише о 10:12.
+
+        Час прибуття: 10:12 + 9 хвилин = 10:21.
+
+        За виклику через посильного карета
+        вирушає о 10:22.
+
+        Час прибуття: 10:22 + 9 хвилин = 10:31.
+
+        Реальний виграш часу становить
+        10 хвилин.
+
+        Клінічна ефективність дистанційного
+        зв’язку залежить не лише від швидкості
+        передавання інформації, а й від
+        готовності медичної служби реагувати
+        на отримане повідомлення.`
+    },
+
+
+    // =====================================
+    // ЗАДАЧА 4
+    // =====================================
+
+    {
+        title: "Нічний потяг до Сомерсета",
+
+        situation: `Сомерсет, штат Кентуккі,
+        1888 рік. Раніше чоловік мав напади
+        болю в животі. Цього разу за 12 годин
+        біль із правої клубової ділянки
+        поширився на весь живіт. Найменший
+        рух посилює біль. Лікар виявив
+        мимовільне напруження м’язів
+        передньої черевної стінки, пульс
+        124 за хвилину. Найближчий хірург
+        може встигнути на нічний потяг.
+        Адресу зустрічі й ім’я лікаря вже
+        зазначено в бланку телеграми.`,
+
+        question: `Який текст найточніше
+        передає терміновість стану та
+        підстави для виклику хірурга?`,
+
+        options: [
+            "«За 12 годин біль став розлитим. Живіт напружений, пульс 124. Терміново виїжджайте нічним потягом».",
+
+            "«Ймовірна перфорація сліпої кишки. Підтвердьте діагноз телеграфом, щоб ми вирішили, чи потрібен виїзд».",
+
+            "«Терміново приїздіть на консультацію. У минулому пацієнт уже мав кілька нападів болю в животі».",
+
+            "«У хворого тяжкий стан. Негайно надішліть перелік можливих діагнозів та інструкцію щодо лікування».",
+
+            "«Біль посилюється під час руху, пульс 124. Дочекайтеся ранкового повідомлення перед виїздом»."
+        ],
+
+        correct: 0,
+
+        explanation: `Поширення болю на весь
+        живіт, мимовільне напруження м’язів
+        передньої черевної стінки та
+        тахікардія свідчать про ймовірний
+        перитоніт і необхідність невідкладної
+        хірургічної оцінки.
+
+        Найбільш інформативне повідомлення
+        містить динаміку захворювання,
+        об’єктивні клінічні ознаки та
+        конкретну вимогу щодо термінової дії.
+
+        Не слід затримувати виклик хірурга
+        заради дистанційного підтвердження
+        точного етіологічного діагнозу.
+
+        Задача демонструє принцип клінічного
+        резюмування інформації за умов
+        обмеженої пропускної здатності
+        каналу зв’язку.`
+    },
+
+
+    // =====================================
+    // ЗАДАЧА 5
+    // =====================================
+
+    {
+        title: "Дитина з гарячкою в лондонському пансіоні",
+
+        situation: `Лондон, 1894 рік. Лікар
+        оглянув восьмирічну дівчинку
+        з гарячкою, болем у горлі та
+        дрібним висипом і запідозрив
+        скарлатину. Стан дитини дозволяє
+        транспортування. Її тимчасово
+        розмістили в окремій кімнаті.
+        Лікар підготував медичне свідоцтво
+        та передав санітарній службі
+        ім’я, вік і адресу дитини,
+        своє ім’я й прохання надіслати
+        карету. У графі про хворобу
+        зазначив лише «гарячка».`,
+
+        question: `Що потрібно уточнити
+        до перевезення, щоб захистити
+        інших пацієнтів і персонал?`,
+
+        options: [
+            "Передати точне значення температури та перевезти дитину найближчою вільною каретою.",
+
+            "Повідомити тривалість гарячки й узгодити прийом у загальній черзі після інших дітей.",
+
+            "Повідомити про підозру на скарлатину та узгодити окреме перевезення і прийом дитини.",
+
+            "Дочекати остаточного підтвердження діагнозу, перш ніж повідомляти про заразність хвороби.",
+
+            "Вказати кількість мешканців пансіону, а характер висипу описати після прибуття до лікарні."
+        ],
+
+        correct: 2,
+
+        explanation: `Для організації
+        безпечного транспортування важливо
+        повідомити не лише про гарячку,
+        а й про підозру на заразне
+        інфекційне захворювання.
+
+        Це дозволяє санітарній службі
+        та приймальному відділенню
+        завчасно організувати окреме
+        перевезення, ізоляцію та відповідні
+        протиепідемічні заходи.
+
+        Остаточне підтвердження діагнозу
+        не повинно бути обов’язковою
+        передумовою для початку необхідних
+        заходів інфекційного контролю.
+
+        Клінічна цінність повідомлення
+        визначається його здатністю
+        впливати на подальші медичні
+        та організаційні рішення.`
+    },
+
+
+    // =====================================
+    // ЗАДАЧА 6
+    // =====================================
+
+    {
+        title: "Львівська ЕКГ і пульс на зап’ястку",
+
+        situation: `Львів, 1935 рік. Пацієнт
+        інфекційного відділення скаржиться
+        на перебої в роботі серця.
+        Дротами сигнал від електродів
+        передають до сусіднього інституту.
+        За ту саму хвилину на чіткій ЕКГ
+        зареєстровано 112 комплексів QRS
+        з нерівними інтервалами, лікар
+        вислухав над верхівкою серця
+        112 скорочень, а медсестра
+        на променевій артерії нарахувала
+        84 пульсові хвилі.`,
+
+        question: `Яке пояснення найкраще
+        узгоджує всі три одночасні
+        спостереження?`,
+
+        options: [
+            "Перевагу слід надати пульсу 84 за хвилину, бо ЕКГ фіксує електричну активність, а не викид крові.",
+
+            "Оскільки частота ритму змінюється, слід усереднити 112 і 84 та записати 98 скорочень за хвилину.",
+
+            "Розбіжність спричинена записом артефактів: у дротах виникли перешкоди, які імітували 28 комплексів.",
+
+            "Частина скорочень створює надто слабку для пальпації хвилю. Дефіцит пульсу становить 28 за хвилину.",
+
+            "Різниця у 28 ударів за хвилину сама по собі підтверджує діагноз фібриляції передсердь."
+        ],
+
+        correct: 3,
+
+        explanation: `Дефіцит пульсу —
+        це різниця між частотою серцевих
+        скорочень і частотою периферичних
+        пульсових хвиль.
+
+        У цьому випадку:
+        112 − 84 = 28 за хвилину.
+
+        За нерегулярного серцевого ритму
+        тривалість діастолічного наповнення
+        шлуночків може істотно відрізнятися.
+        Частина скорочень супроводжується
+        недостатнім ударним об’ємом,
+        унаслідок чого периферична пульсова
+        хвиля не визначається пальпаторно.
+
+        Дефіцит пульсу може спостерігатися
+        при фібриляції передсердь та інших
+        порушеннях ритму, але сам по собі
+        не встановлює конкретного діагнозу.
+
+        Задача демонструє необхідність
+        зіставлення дистанційно отриманих
+        інструментальних даних із результатами
+        безпосереднього клінічного обстеження.`
+    },
+
+
+    // =====================================
+    // ЗАДАЧА 7
+    // =====================================
+
+    {
+        title: "Тернопільський відеопосібник з лапароскопії",
+
+        situation: `У Тернополі інтерн
+        переглянув навчальний диск
+        «Лапароскопічна хірургія жовчних шляхів».
+        На занятті він порівнює типовий
+        навчальний приклад із записом
+        операції в 56-річної пацієнтки
+        з гострим холециститом.
+        В обох випадках інтерн бачить
+        дві трубчасті структури й
+        пропонує їх кліпувати.`,
+
+        question: `Яка тактика відповідає
+        сучасним критеріям безпечної
+        холецистектомії?`,
+
+        options: [
+            "Кліпувати обидві структури, бо їх дві, як на навчальному кадрі.",
+
+            "Відкласти кліпування, уточнити анатомію і за потреби залучити колегу.",
+
+            "Кліпувати вужчу структуру, вважаючи її міхуровою артерією.",
+
+            "Кліпувати структуру, що йде в тому самому напрямку, що й на диску.",
+
+            "Визначити протоку за діаметром на збільшеному стоп-кадрі."
+        ],
+
+        correct: 1,
+
+        explanation: `Концепція Critical View
+        of Safety (CVS) передбачає виконання
+        трьох критеріїв безпечної ідентифікації
+        анатомічних структур.
+
+        Печінково-міхуровий трикутник має
+        бути очищений від жирової та
+        фіброзної тканини.
+
+        Нижня третина жовчного міхура
+        має бути відділена від ложа печінки.
+
+        Необхідно достовірно встановити,
+        що в жовчний міхур входять лише
+        дві структури.
+
+        У пацієнтки ці критерії не виконано.
+        Кліпування необхідно відкласти.
+        Якщо безпечна ідентифікація анатомії
+        неможлива, слід розглянути
+        альтернативну безпечну тактику.
+
+        Навчальний відеозапис є джерелом
+        знань, але не може замінити
+        індивідуальної клінічної оцінки
+        або консультації щодо конкретної
+        пацієнтки.`
+    }
+
+];
+
+
+// =========================================
+// ПОЧАТКОВІ ПАРАМЕТРИ
+// =========================================
+
+const letters = ["A", "B", "C", "D", "E"];
+
+let currentTask = 0;
+
+let selectedAnswer = null;
+
+let answers = new Array(tasks.length).fill(null);
+
+let drafts = new Array(tasks.length).fill(null);
+
+let writtenAnswer = "";
+
+
+// =========================================
+// ЗБЕРЕЖЕННЯ ПИСЬМОВОГО ОБҐРУНТУВАННЯ
+// =========================================
+
+function saveWrittenAnswer() {
+
+    writtenAnswer =
+        document.getElementById(
+            "writtenAnswer"
+        ).value;
+
+}
+
+
+// =========================================
+// ІНДИКАТОР ПРОГРЕСУ
+// =========================================
+
+function updateProgress() {
+
+    const completed = answers.filter(
+        answer => answer !== null
+    ).length;
+
+    const percent = Math.round(
+        completed / tasks.length * 100
+    );
+
+    document.getElementById(
+        "taskCounter"
+    ).textContent =
+        `Задача ${currentTask + 1} із ${tasks.length}`;
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+        `${percent}% завершено`;
+
+    document.getElementById(
+        "progressBar"
+    ).style.width = percent + "%";
+
+}
+
+
+// =========================================
+// НАВІГАЦІЯ МІЖ ЗАДАЧАМИ
+// =========================================
+
+function renderNavigation() {
+
+    const navigation =
+        document.getElementById("taskNavigation");
+
+    navigation.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "task-number";
+
+        button.textContent = index + 1;
+
+        button.setAttribute(
+            "aria-label",
+            `Задача ${index + 1}: ${task.title}`
+        );
+
+        if (index === currentTask) {
+
+            button.classList.add("active");
+
+            button.setAttribute(
+                "aria-current", "step"
+            );
+
+        }
+
+        if (answers[index] !== null) {
+
+            button.classList.add("completed");
+
+            button.textContent +=
+                answers[index] === task.correct
+                ? " ✓" : " ✕";
+
+        }
+
+        button.onclick = () => {
+
+            currentTask = index;
+
+            renderTask();
+
+        };
+
+        navigation.appendChild(button);
+
+    });
+
+}
+
+
+// =========================================
+// ТАБЛИЦЯ ВІДПОВІДЕЙ
+// =========================================
+
+function updateAnswerTable() {
+
+    const head =
+        document.getElementById("answerTableHead");
+
+    const body =
+        document.getElementById("answerTableBody");
+
+    head.innerHTML = "";
+
+    body.innerHTML = "";
+
+    const headerRow =
+        document.createElement("tr");
+
+    const answerRow =
+        document.createElement("tr");
+
+    tasks.forEach((task, index) => {
+
+        const th =
+            document.createElement("th");
+
+        th.textContent = `Задача ${index + 1}`;
+
+        headerRow.appendChild(th);
+
+        const td =
+            document.createElement("td");
+
+        if (answers[index] === null) {
+
+            td.textContent = "—";
+
+        } else {
+
+            td.textContent =
+                letters[answers[index]];
+
+            td.className =
+                answers[index] === task.correct
+                ? "right" : "wrong";
+
+        }
+
+        answerRow.appendChild(td);
+
+    });
+
+    head.appendChild(headerRow);
+
+    body.appendChild(answerRow);
+
+}
+
+
+// =========================================
+// ВІДОБРАЖЕННЯ ПОТОЧНОЇ ЗАДАЧІ
+// =========================================
+
+function renderTask() {
+
+    const task = tasks[currentTask];
+
+    selectedAnswer =
+        answers[currentTask] ??
+        drafts[currentTask];
+
+    document.getElementById(
+        "taskTitle"
+    ).textContent =
+        `Задача ${currentTask + 1}. ${task.title}`;
+
+    document.getElementById(
+        "caseText"
+    ).textContent = task.situation;
+
+    document.getElementById(
+        "questionText"
+    ).textContent = task.question;
+
+
+    // Таблиця та письмове обґрунтування
+    // відображаються лише у задачі 7.
+
+    document.getElementById(
+        "comparisonBlock"
+    ).hidden = currentTask !== 6;
+
+    document.getElementById(
+        "writtenBlock"
+    ).hidden = currentTask !== 6;
+
+    document.getElementById(
+        "writtenAnswer"
+    ).value = writtenAnswer;
+
+
+    // Формування варіантів відповідей.
+
+    const container =
+        document.getElementById("options");
+
+    container.innerHTML = "";
+
+    task.options.forEach((option, index) => {
+
+        const label =
+            document.createElement("label");
+
+        label.className = "option";
+
+        const radio =
+            document.createElement("input");
+
+        radio.type = "radio";
+
+        radio.name = "answer";
+
+        radio.value = index;
+
+        radio.checked =
+            selectedAnswer === index;
+
+        if (radio.checked) {
+            label.classList.add("selected");
+        }
+
+        const text =
+            document.createElement("span");
+
+        text.textContent =
+            letters[index] + ". " + option;
+
+        radio.addEventListener("change", () => {
+
+            selectedAnswer = index;
+
+            drafts[currentTask] = index;
+
+            document.querySelectorAll(".option")
+                .forEach(element => {
+
+                    element.classList.remove(
+                        "selected"
+                    );
+
+                });
+
+            label.classList.add("selected");
+
+            document.getElementById(
+                "checkButton"
+            ).disabled = false;
+
+        });
+
+        label.appendChild(radio);
+
+        label.appendChild(text);
+
+        container.appendChild(label);
+
+    });
+
+
+    // Початковий стан кнопок.
+
+    document.getElementById(
+        "feedback"
+    ).hidden = true;
+
+    document.getElementById(
+        "nextButton"
+    ).hidden = true;
+
+    document.getElementById(
+        "checkButton"
+    ).hidden = false;
+
+    document.getElementById(
+        "checkButton"
+    ).disabled = selectedAnswer === null;
+
+    updateProgress();
+
+    renderNavigation();
+
+    updateAnswerTable();
+
+    if (answers[currentTask] !== null) {
+
+        showFeedback();
+
+    }
+
+}
+
+
+// =========================================
+// ПЕРЕВІРКА ВІДПОВІДІ
+// =========================================
+
+function checkAnswer() {
+
+    if (
+        selectedAnswer === null ||
+        answers[currentTask] !== null
+    ) {
+        return;
+    }
+
+    answers[currentTask] = selectedAnswer;
+
+    showFeedback();
+
+    updateProgress();
+
+    renderNavigation();
+
+    updateAnswerTable();
+
+}
+
+
+// =========================================
+// ВІДОБРАЖЕННЯ ОБҐРУНТУВАННЯ
+// =========================================
+
+function showFeedback() {
+
+    const task = tasks[currentTask];
+
+    const isCorrect =
+        answers[currentTask] === task.correct;
+
+    const options =
+        document.querySelectorAll(".option");
+
+    options.forEach((option, index) => {
+
+        option.querySelector("input")
+            .disabled = true;
+
+        option.classList.remove("selected");
+
+        if (index === task.correct) {
+
+            option.classList.add("correct");
+
+        }
+
+        if (
+            index === answers[currentTask] &&
+            !isCorrect
+        ) {
+
+            option.classList.add("incorrect");
+
+        }
+
+    });
+
+    const feedback =
+        document.getElementById("feedback");
+
+    feedback.className = isCorrect
+        ? "feedback success"
+        : "feedback error";
+
+    feedback.innerHTML = "";
+
+    const heading =
+        document.createElement("h3");
+
+    heading.textContent = isCorrect
+        ? "✓ Правильна відповідь!"
+        : "✕ Неправильна відповідь";
+
+    const correctText =
+        document.createElement("p");
+
+    const bold =
+        document.createElement("strong");
+
+    bold.textContent =
+        "Правильна відповідь: " +
+        letters[task.correct] + ". ";
+
+    correctText.appendChild(bold);
+
+    correctText.appendChild(
+        document.createTextNode(
+            task.options[task.correct]
+        )
+    );
+
+    const explanationTitle =
+        document.createElement("strong");
+
+    explanationTitle.textContent =
+        "Клінічне обґрунтування";
+
+    feedback.append(
+        heading,
+        correctText,
+        explanationTitle
+    );
+
+
+    // Поділ обґрунтування на абзаци.
+
+    task.explanation
+        .trim()
+        .split(/\n\s*\n/)
+        .forEach(paragraph => {
+
+            const p =
+                document.createElement("p");
+
+            p.textContent =
+                paragraph.replace(/\s+/g, " ").trim();
+
+            feedback.appendChild(p);
+
+        });
+
+    feedback.hidden = false;
+
+    document.getElementById(
+        "checkButton"
+    ).hidden = true;
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    nextButton.hidden = false;
+
+    nextButton.textContent =
+        answers.every(answer => answer !== null)
+        ? "Переглянути результат"
+        : "Наступна задача →";
+
+}
+
+
+// =========================================
+// ПЕРЕХІД ДО НАСТУПНОЇ ЗАДАЧІ
+// =========================================
+
+function nextTask() {
+
+    if (
+        answers.every(answer => answer !== null)
+    ) {
+
+        showResult();
+
+        return;
+
+    }
+
+    let nextIndex = answers.findIndex(
+        (answer, index) =>
+            index > currentTask &&
+            answer === null
+    );
+
+    if (nextIndex === -1) {
+
+        nextIndex = answers.findIndex(
+            answer => answer === null
+        );
+
+    }
+
+    currentTask = nextIndex;
+
+    renderTask();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =========================================
+// ПІДСУМКОВИЙ РЕЗУЛЬТАТ
+// =========================================
+
+function showResult() {
+
+    if (answers.some(answer => answer === null)) {
+        return;
+    }
+
+    let score = 0;
+
+    tasks.forEach((task, index) => {
+
+        if (answers[index] === task.correct) {
+
+            score++;
+
+        }
+
+    });
+
+    const percent = Math.round(
+        score / tasks.length * 100
+    );
+
+    document.getElementById(
+        "quiz"
+    ).hidden = true;
+
+    document.getElementById(
+        "result"
+    ).hidden = false;
+
+    document.getElementById(
+        "scorePercent"
+    ).textContent = percent + "%";
+
+    document.getElementById(
+        "scoreFraction"
+    ).textContent =
+        `${score} із ${tasks.length}`;
+
+    let message;
+
+    if (score === tasks.length) {
+
+        message = "Відмінний результат!";
+
+    } else if (percent >= 80) {
+
+        message = "Дуже добрий результат";
+
+    } else if (percent >= 60) {
+
+        message = "Задовільний результат";
+
+    } else {
+
+        message =
+            "Рекомендовано повторити матеріал розділу";
+
+    }
+
+    document.getElementById(
+        "resultMessage"
+    ).textContent = message;
+
+    const details =
+        document.getElementById("resultDetails");
+
+    details.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+
+        const row =
+            document.createElement("div");
+
+        row.className = "result-row";
+
+        const title =
+            document.createElement("span");
+
+        title.textContent =
+            `Задача ${index + 1}. ${task.title}`;
+
+        const answer =
+            document.createElement("span");
+
+        const correct =
+            answers[index] === task.correct;
+
+        answer.className =
+            "result-answer " +
+            (correct ? "right" : "wrong");
+
+        answer.textContent =
+            `Ваша: ${letters[answers[index]]} | ` +
+            `Правильна: ${letters[task.correct]} ` +
+            (correct ? "✓" : "✕");
+
+        row.append(title, answer);
+
+        details.appendChild(row);
+
+    });
+
+    document.getElementById(
+        "writtenResult"
+    ).textContent =
+        writtenAnswer.trim() ||
+        "Письмове обґрунтування не надано.";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =========================================
+// ПОВТОРНЕ ПРОХОДЖЕННЯ
+// =========================================
+
+function restartQuiz() {
+
+    currentTask = 0;
+
+    selectedAnswer = null;
+
+    answers =
+        new Array(tasks.length).fill(null);
+
+    drafts =
+        new Array(tasks.length).fill(null);
+
+    writtenAnswer = "";
+
+    document.getElementById(
+        "writtenAnswer"
+    ).value = "";
+
+    document.getElementById(
+        "result"
+    ).hidden = true;
+
+    document.getElementById(
+        "quiz"
+    ).hidden = false;
+
+    renderTask();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =========================================
+// ЗАПУСК ПРОГРАМИ
+// =========================================
+
+renderTask();
+
+</script>
+
+</body>
+
+</html>
