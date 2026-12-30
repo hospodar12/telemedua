@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+      content="Стислий виклад розділу 2.
+      Дотелемедичний період.
+      Підручник Клінічна телемедицина.">
+
+<title>Дотелемедичний період — Стислий виклад розділу</title>
+
+<style>
+
+:root {
+    --primary: #154d4b;
+    --accent: #39877a;
+    --background: #f4f6f5;
+    --text: #263238;
+    --light-green: #e2efeb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* ШАПКА САЙТУ */
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+header p {
+    margin: 10px 0 0;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #dcece6;
+}
+
+/* НАВІГАЦІЯ */
+
+nav {
+    background: var(--light-green);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: var(--primary);
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ОСНОВНИЙ БЛОК */
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 45px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* НОМЕР РОЗДІЛУ */
+
+.chapter-number {
+    color: var(--accent);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* НАЗВА РОЗДІЛУ */
+
+.chapter-title {
+    color: var(--primary);
+    font-size: 32px;
+    line-height: 1.3;
+    margin: 0 0 25px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ЗАГОЛОВОК СТИСЛОГО ВИКЛАДУ */
+
+.summary-title {
+    color: var(--primary);
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    margin: 30px 0 25px;
+}
+
+/* ОСНОВНИЙ ТЕКСТ */
+
+article p {
+    text-align: justify;
+    text-indent: 1.5em;
+    margin: 0 0 22px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+/* КНОПКА ПОВЕРНЕННЯ */
+
+.back-button {
+    display: block;
+    background: var(--primary);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    margin-top: 35px;
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background: var(--accent);
+}
+
+/* НИЖНЯ ЧАСТИНА СТОРІНКИ */
+
+footer {
+    background: var(--primary);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* АДАПТАЦІЯ ДО IPAD ТА СМАРТФОНІВ */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        margin: 12px;
+        padding: 22px;
+    }
+
+    .chapter-title {
+        font-size: 26px;
+    }
+
+    .summary-title {
+        font-size: 19px;
+    }
+
+    article p {
+        text-indent: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+
+    article p {
+        text-align: left;
+        text-indent: 0;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .chapter-title {
+        font-size: 24px;
+    }
+}
+
+/* ВЕРСІЯ ДЛЯ ДРУКУ */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    header, nav, footer, .back-button {
+        display: none;
+    }
+
+    main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .chapter-title,
+    .summary-title,
+    .chapter-number {
+        color: black;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ШАПКА САЙТУ -->
+
+<header>
+
+    <h1>Клінічна телемедицина</h1>
+
+    <p>Електронний супровід підручника</p>
+
+</header>
+
+
+<!-- НАВІГАЦІЯ -->
+
+<nav>
+
+    <a href="../index.html">
+        ← Головна сторінка підручника
+    </a>
+
+</nav>
+
+
+<!-- ОСНОВНИЙ ЗМІСТ -->
+
+<main>
+
+    <div class="chapter-number">
+        РОЗДІЛ 02
+    </div>
+
+    <h2 class="chapter-title">
+        Дотелемедичний період
+    </h2>
+
+    <article>
+
+        <h3 class="summary-title">
+            СТИСЛИЙ ВИКЛАД РОЗДІЛУ
+        </h3>
+
+        <p>
+            Дотелемедичний період сформував принцип
+            дистанційної комунікації, за якого інформація
+            могла випереджати фізичне переміщення людини.
+            Звукові та візуальні сигнали дозволяли
+            повідомляти про небезпеку, скликати людей
+            і координувати допомогу. Їхня дія ґрунтувалася
+            на перетворенні події на умовний знак,
+            який передавався та розпізнавався за спільною
+            домовленістю. Послідовна передача сигналу
+            через проміжні пункти розширювала дальність
+            зв’язку, водночас створюючи ймовірність
+            спотворення повідомлення.
+        </p>
+
+        <p>
+            У розділі розглянуто фізичні та інформаційні
+            обмеження ранніх систем: ослаблення звуку,
+            вплив шуму, залежність видимого сигналу
+            від погоди й прямої видимості, а також
+            невелику кількість повідомлень, доступних
+            для передавання простими кодами. Такі
+            системи забезпечували переважно оповіщення.
+            Їхнє значення для історії телемедицини
+            полягає у формуванні принципів кодування,
+            декодування, ретрансляції та контролю
+            достовірності інформації.
+        </p>
+
+        <p>
+            Електричний телеграф розширив можливості
+            дистанційного повідомлення завдяки
+            передаванню закодованого тексту електричними
+            сигналами по провіднику. У військовій
+            медицині його використовували для
+            координації евакуації, постачання та обміну
+            відомостями про госпіталізованих. У цивільній
+            практиці телеграфний зв’язок допомагав
+            викликати консультанта, направляти санітарний
+            транспорт і поширювати повідомлення про
+            інфекційні захворювання.
+        </p>
+
+        <p>
+            Клінічне значення раннього зв’язку
+            визначалося можливістю скоротити час
+            до надання допомоги. Наприклад, при
+            кровотечі або тяжкій травмі це створювало
+            умови для швидшої невідкладної допомоги,
+            а при інфекційній загрозі – для своєчасної
+            протиепідемічної реакції. Водночас стислість
+            повідомлень, помилки опису та участь
+            посередників обмежували повноту й
+            конфіденційність даних. Історичний досвід
+            для сучасної телемедицини полягає в тому,
+            що швидке передавання даних має поєднуватися
+            з достовірним змістом, правильною
+            інтерпретацією та готовністю надати
+            медичну допомогу.
+        </p>
+
+    </article>
+
+
+    <!-- КНОПКА ПОВЕРНЕННЯ -->
+
+    <a class="back-button" href="../index.html">
+
+        ← Повернутися до змісту підручника
+
+    </a>
+
+</main>
+
+
+<!-- НИЖНЯ ЧАСТИНА САЙТУ -->
+
+<footer>
+
+    Клінічна телемедицина |
+    Електронні навчальні матеріали
+
+</footer>
+
+</body>
+
+</html>
